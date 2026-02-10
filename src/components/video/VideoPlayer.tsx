@@ -115,7 +115,6 @@ export function VideoPlayer({ url, embedUrl, poster, title }: VideoPlayerProps) 
       onMouseLeave={() => playing && setShowControls(false)}
     >
       {/* React Player */}
-      {/* @ts-expect-error - react-player v3 types don't match v2 API but component works */}
       <ReactPlayer
         ref={playerRef}
         url={url}
