@@ -114,30 +114,32 @@ export function VideoPlayer({ url, embedUrl, poster, title }: VideoPlayerProps) 
       onMouseMove={handleMouseMove}
       onMouseLeave={() => playing && setShowControls(false)}
     >
-      {/* React Player */}
+      {/* React Player - props cast needed due to react-player v3 type mismatches */}
       <ReactPlayer
-        ref={playerRef}
-        url={url}
-        width="100%"
-        height="100%"
-        playing={playing}
-        muted={muted}
-        volume={volume}
-        onProgress={handleProgress}
-        onDuration={handleDuration}
-        onReady={handleReady}
-        onBuffer={handleBuffer}
-        onBufferEnd={handleBufferEnd}
-        onEnded={() => setPlaying(false)}
-        config={{
-          file: {
-            attributes: {
-              poster: poster,
-              crossOrigin: "anonymous",
+        {...{
+          ref: playerRef,
+          url,
+          width: "100%",
+          height: "100%",
+          playing,
+          muted,
+          volume,
+          onProgress: handleProgress,
+          onDuration: handleDuration,
+          onReady: handleReady,
+          onBuffer: handleBuffer,
+          onBufferEnd: handleBufferEnd,
+          onEnded: () => setPlaying(false),
+          config: {
+            file: {
+              attributes: {
+                poster,
+                crossOrigin: "anonymous",
+              },
             },
           },
-        }}
-        style={{ position: "absolute", top: 0, left: 0 }}
+          style: { position: "absolute", top: 0, left: 0 },
+        } as unknown as React.ComponentProps<typeof ReactPlayer>}
       />
 
       {/* Loading Spinner */}
